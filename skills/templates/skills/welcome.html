@@ -1,0 +1,71 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Campus Skill Exchange</title>
+
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            🎓 Campus Skill Exchange
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register/">Register</a>
+            <a href="/login/">Login</a>
+        </div>
+
+    </div>
+
+
+    <!-- Welcome Section -->
+
+    <div class="welcome">
+
+        <h1>🎓 Campus Skill Exchange</h1>
+
+        <p>
+            Learn • Share • Connect
+        </p>
+
+        <p>
+            Exchange skills with students from your college.
+            <br>
+            Learn new skills and share what you know.
+        </p>
+
+
+        <div class="welcome-buttons">
+
+            <a href="/register/" class="btn btn-success">
+                📝 Create Account
+            </a>
+
+            <a href="/login/" class="btn btn-primary">
+                🔐 Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+        Campus Skill Exchange © 2026
+    </div>
+
+</body>
+
+</html>

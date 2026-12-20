@@ -1,0 +1,68 @@
+
+{% extends 'skills/base.html' %}
+
+{% block title %}Home | Campus Skill Exchange{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Learn New Skills. Share Your Knowledge.</h1>
+    <p>Connect with students and exchange knowledge.</p>
+
+    <a href="{% url 'add_skill' %}" class="btn">
+        Share Your Skill
+    </a>
+</section>
+
+<section class="container">
+
+    <h2>Explore Student Skills</h2>
+
+    <form method="GET" class="search-box">
+        <input type="text" name="search"
+               placeholder="Search skills..."
+               value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="skill-grid">
+
+        {% for skill in skills %}
+
+        <div class="skill-card">
+            <h3>{{ skill.skill_name }}</h3>
+            <p>{{ skill.description }}</p>
+            <p>Student: {{ skill.student_name }}</p>
+            <p>Category: {{ skill.category }}</p>
+            <p>Level: {{ skill.level }}</p>
+
+            {% if user.is_authenticated %}
+                {% if skill.student_name != user.username %}
+                    <form method="POST"
+                          action="{% url 'request_skill' skill.id %}">
+                        {% csrf_token %}
+                        <textarea name="message"
+                                  placeholder="Enter your request"
+                                  required></textarea>
+                        <button class="btn" type="submit">
+                            Request Skill
+                        </button>
+                    </form>
+                {% else %}
+                    <p>Your skill</p>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}" class="btn">
+                    Login to Request
+                </a>
+            {% endif %}
+        </div>
+
+        {% empty %}
+            <p>No skills available yet. Add your first skill!</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

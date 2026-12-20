@@ -1,0 +1,57 @@
+
+{% extends 'skills/base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+    <h1>My Dashboard</h1>
+
+    <h2>My Shared Skills</h2>
+
+    <div class="skill-grid">
+        {% for skill in my_skills %}
+            <div class="skill-card">
+                <h3>{{ skill.skill_name }}</h3>
+                <p>{{ skill.category }}</p>
+                <p>{{ skill.description }}</p>
+                <span>{{ skill.level }}</span>
+            </div>
+        {% empty %}
+            <p>You haven't shared any skills yet.</p>
+        {% endfor %}
+    </div>
+
+    <h2>My Sent Requests</h2>
+
+    {% for request in my_requests %}
+        <div class="request-card">
+            <h3>{{ request.skill.skill_name }}</h3>
+            <p>{{ request.message }}</p>
+            <p>Status: {{ request.status }}</p>
+        </div>
+    {% empty %}
+        <p>You haven't sent any requests.</p>
+    {% endfor %}
+
+    <h2>Requests Received</h2>
+
+    {% if request_item.status == 'Pending' %}
+    <form method="POST" action="{% url 'update_request' request_item.id 'accept' %}">
+        {% csrf_token %}
+        <button type="submit">Accept</button>
+    </form>
+
+    <form method="POST" action="{% url 'update_request' request_item.id 'reject' %}">
+        {% csrf_token %}
+        <button type="submit">Reject</button>
+    </form>
+{% else %}
+    <p>Status: {{ request_item.status }}</p>
+{% endif %}
+
+</section>
+
+{% endblock %}
